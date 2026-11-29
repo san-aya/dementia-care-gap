@@ -38,6 +38,10 @@ people observed both with and without LTCI use: 177 (547 observations)
 [person fixed effects, family_h] LTCI use: +1.1 (SE 3.1, 95% CI -5.0 to +7.2, p = 0.731); identified from 177 switchers
 [person fixed effects, formal_h] LTCI use: +6.9 (SE 3.6, 95% CI -0.1 to +13.9, p = 0.054); identified from 177 switchers
 
+applicants for LTCI (C319n = 1): 429 observations; 343 using LTCI, 86 not using; the other 3,975 observations never applied and were not asked about use
+[applicants only, family_h] LTCI use: +1.3 (SE 3.1, 95% CI -4.7 to +7.4, p = 0.666); n = 429
+[applicants only, formal_h] LTCI use: +10.4 (SE 3.7, 95% CI +3.2 to +17.5, p = 0.005); n = 429
+
 Regression table (coefficient on current LTCI use, hours a week; SEs clustered by person):
                               model                    specification   years  ltci  se  ci_low  ci_high     p    n  people  ltci_x_high_need  se_x   p_x
                     (1) Family care                OLS, all controls 2014-22  -5.0 2.1    -9.1     -1.0 0.015 4404    2286               NaN   NaN   NaN
@@ -47,6 +51,8 @@ Regression table (coefficient on current LTCI use, hours a week; SEs clustered b
           (5) Family care, weighted      WLS, cross-sectional weight 2014-22  -6.1 1.7    -9.5     -2.7 0.000 4226    2190               NaN   NaN   NaN
          (6) Family care, person FE      Person + year fixed effects 2014-22   1.1 3.1    -5.0      7.2 0.731 4404    2286               NaN   NaN   NaN
          (7) Formal care, person FE      Person + year fixed effects 2014-22   6.9 3.6    -0.1     13.9 0.054 4404    2286               NaN   NaN   NaN
+   (8) Family care, applicants only        OLS, LTCI applicants only 2014-22   1.3 3.1    -4.7      7.4 0.666  429     343               NaN   NaN   NaN
+   (9) Formal care, applicants only        OLS, LTCI applicants only 2014-22  10.4 3.7     3.2     17.5 0.005  429     343               NaN   NaN   NaN
 
 Transitions between consecutive observed waves (people with 2+ observations):
   people with at least two observations: 1,153

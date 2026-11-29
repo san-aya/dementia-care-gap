@@ -29,7 +29,7 @@ for w, yr in YEAR.items():
         lab = r.variable_labels()
     want = (["pid", "ed"] + [p + c for c in ADL + IADL + COG]
             + [p + f"C2{a}_{k:02d}" for a in (18, 19, 20) for k in range(1, 6)]
-            + [p + c for c in ["C320n", "C325n", "A002_age", "gender1", "marital", "hhinc", "chronic_m", "wgt_c"]])
+            + [p + c for c in ["C318n", "C319n", "C320n", "C325n", "A002_age", "gender1", "marital", "hhinc", "chronic_m", "wgt_c"]])
     df = pd.read_stata(f, columns=[c for c in want if c in lab], convert_categoricals=False)
     df.columns = [c.replace(p, "") for c in df.columns]
     df["wave"], df["year"] = w, yr
@@ -69,6 +69,7 @@ flow.append(("days and hours reported for every family or formal helper", len(s)
 
 # ---- LTCI use and covariates ----
 s["ltci"] = (s["C320n"] == 1).astype(int)                 # 'Yes, I am currently using it'; others 0
+# C320n is asked only of people who applied for LTCI (C319n = 1); everyone else is a structural skip, coded 0 above
 s["female"] = (s["gender1"] == 5).astype(int) if s["gender1"].max() > 2 else (s["gender1"] == 2).astype(int)
 s["married"] = (s["marital"] == 1).astype(int)
 s["age"] = pd.to_numeric(s["A002_age"], errors="coerce")
@@ -149,6 +150,16 @@ for y in ["family_h", "formal_h"]:
     P(f"[person fixed effects, {y}] LTCI use: {mfe.params['ltci']:+.1f} (SE {mfe.bse['ltci']:.1f}, 95% CI "
       f"{mfe.conf_int().loc['ltci', 0]:+.1f} to {mfe.conf_int().loc['ltci', 1]:+.1f}, p = {mfe.pvalues['ltci']:.3f}); identified from {len(switchers)} switchers")
 
+# ---- applicants-only comparison: users vs applicants not currently using LTCI ----
+ap = s[s["C319n"] == 1]
+P(f"\napplicants for LTCI (C319n = 1): {len(ap):,} observations; {int(ap['ltci'].sum()):,} using LTCI, "
+  f"{int((ap['ltci'] == 0).sum()):,} not using; the other {len(s) - len(ap):,} observations never applied and were not asked about use")
+for y in ["family_h", "formal_h"]:
+    ma = smf.ols(f"{y} ~ ltci + {ctrl}", data=ap).fit(cov_type="cluster", cov_kwds={"groups": ap["pid"]})
+    res["app_" + y] = ma
+    P(f"[applicants only, {y}] LTCI use: {ma.params['ltci']:+.1f} (SE {ma.bse['ltci']:.1f}, 95% CI "
+      f"{ma.conf_int().loc['ltci', 0]:+.1f} to {ma.conf_int().loc['ltci', 1]:+.1f}, p = {ma.pvalues['ltci']:.3f}); n = {int(ma.nobs)}")
+
 # ---- regression table ----
 spec = [("(1) Family care", "family_h", "OLS, all controls", "2014-22"),
         ("(2) Formal care", "formal_h", "OLS, all controls", "2014-22"),
@@ -156,7 +167,9 @@ spec = [("(1) Family care", "family_h", "OLS, all controls", "2014-22"),
         ("(4) Family care, diagnosis controls", "dem", "OLS + diagnosed dementia and MCI", "2018-22"),
         ("(5) Family care, weighted", "weighted", "WLS, cross-sectional weight", "2014-22"),
         ("(6) Family care, person FE", "fe_family_h", "Person + year fixed effects", "2014-22"),
-        ("(7) Formal care, person FE", "fe_formal_h", "Person + year fixed effects", "2014-22")]
+        ("(7) Formal care, person FE", "fe_formal_h", "Person + year fixed effects", "2014-22"),
+        ("(8) Family care, applicants only", "app_family_h", "OLS, LTCI applicants only", "2014-22"),
+        ("(9) Formal care, applicants only", "app_formal_h", "OLS, LTCI applicants only", "2014-22")]
 rows = []
 for name, key, how, yrs in spec:
     m = res[key]

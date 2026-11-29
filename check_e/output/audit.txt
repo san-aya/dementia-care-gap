@@ -1,0 +1,36 @@
+Main family-care estimate (reproduced): -5.03 (SE 2.06, 95% CI -9.1 to -1.0, p = 0.015); n = 4404
+
+[1] LTCI question: blanks are structural survey skips (asked only of applicants), not item non-response
+C320n answers in the analysis sample (NaN = not asked): {1.0: 343, 5.0: 86, nan: 3975}
+Mean weekly hours and need by group:
+                         n  family_h  formal_h  need
+group                                               
+applied, not using      86       8.9       3.3  10.9
+aware, never applied  1897      11.1       2.0   7.1
+not aware of LTCI     2078      12.8       3.9  10.1
+using LTCI             343      14.1      16.5  17.1
+Applicants-only comparison, family care: +1.33 (SE 3.09, 95% CI -4.7 to +7.4, p = 0.666); n = 429
+Applicants-only comparison, formal care: +10.37 (SE 3.65, 95% CI +3.2 to +17.5, p = 0.005); n = 429
+
+[2] Labels of the raw dementia-diagnosis item Cadd_01: {-9: "Don't know", -8: 'Refuse to answer', 1: 'Yes', 3: 'Mild cognitive impairment', 5: 'No'}
+chronic_m by Cadd_01 (waves 7-9; -99 = not asked this wave):
+Cadd_01    -99   1    3     5 
+chronic_m                     
+1.0         21  234    0     0
+3.0          1    0   81     0
+5.0         15    0    0  2172
+Code 3 counted as dementia (original script): -5.72 (SE 2.42, 95% CI -10.5 to -1.0, p = 0.018); n = 2524
+Code 3 counted as no diagnosis: -5.34 (SE 2.51, 95% CI -10.2 to -0.4, p = 0.033); n = 2524
+Code 3 excluded: -7.14 (SE 2.22, 95% CI -11.5 to -2.8, p = 0.001); n = 2442
+Separate dementia and mild-cognitive-impairment controls (check_e.py): -5.71 (SE 2.41, 95% CI -10.4 to -1.0, p = 0.018); n = 2524
+No diagnosis control, same 2018-22 sample: -5.11 (SE 2.53, 95% CI -10.1 to -0.1, p = 0.044); n = 2524
+
+[3] Helper relationship codes not counted as family or formal care: {55.0: 85, 52.0: 21, -9.0: 3} (52 voluntary worker, 55 others, -9 don't know)
+Voluntary workers and 'others' counted as formal care, formal: +8.27 (SE 1.80, 95% CI +4.7 to +11.8, p = 0.000); n = 4404
+Observations with a helper whose relationship is 'don't know' (-9): 2; that helper's hours are not counted
+Excluding those observations, family care: -5.04 (SE 2.06, 95% CI -9.1 to -1.0, p = 0.014); n = 4402
+Excluding those observations, formal care: +8.77 (SE 1.65, 95% CI +5.5 to +12.0, p = 0.000); n = 4402
+
+[4] Rows in the analysis sample with any of the 17 need items unanswered: 0
+Helper entries with days > 31 or hours > 24 (would be capped): 0
+Cognitive support grade among LTCI users: 11 respondent-wave observations of 11 people
