@@ -1,0 +1,96 @@
+Check E: KLoSA waves 5-9 (2014-2022), respondents needing help with at least one of 17 activities and reporting helpers
+observations: 4,404; people: 2,286; LTCI users: 343 observations
+by wave: {2014: {'n': 935, 'ltci': 35}, 2016: {'n': 945, 'ltci': 45}, 2018: {'n': 818, 'ltci': 59}, 2020: {'n': 777, 'ltci': 97}, 2022: {'n': 929, 'ltci': 107}}
+need-score terciles cut at 3 and 10 (score 0-34: 17 activities x 0/1/2)
+
+Mean weekly hours by need tercile and LTCI use:
+                    n  family_h  formal_h  need
+need_group ltci                                
+low        0     1600       3.9       0.2   1.8
+           1       26       2.2       7.5   2.4
+middle     0     1300      10.4       0.9   6.0
+           1       88       4.7      11.1   6.9
+high       0     1161      24.6       9.2  21.3
+           1      229      19.1      19.5  22.7
+
+[family_h] LTCI use: -5.0 h/week (SE 2.1, 95% CI -9.1 to -1.0, p = 0.015); n = 4404
+
+[formal_h] LTCI use: +8.8 h/week (SE 1.7, 95% CI +5.5 to +12.0, p = 0.000); n = 4404
+
+[family_h, by need] LTCI in low/middle need: -2.7 (SE 1.1); extra in high need: -3.7 (SE 3.1, p = 0.242); implied high-need association: -6.3
+
+[robustness, 2018-2022 with dementia diagnosis control] LTCI use: -5.7 h/week (SE 2.4, p = 0.018); n = 2524
+[formal_h, by need] low/middle: +8.5 (SE 1.3); extra in high need: +0.6 (SE 2.7, p = 0.837)
+[robustness, family hours capped at the 99th percentile (166 h/week)] LTCI use: -4.8 (SE 2.0, p = 0.017)
+share of observations with any family help: 62.7%; with any formal help: 13.2%
+respondents reporting the cognitive support grade in this sample: 11
+
+Sample construction:
+  respondents, waves 5-9: 34,924
+  need help with at least one of 17 activities (all 17 items answered): 4,411
+  report a helper or that no one helped: 4,411
+  days and hours reported for every family or formal helper: 4,405
+  age known (analysis sample): 4,404
+  household income missing (set to median, with a missing-income indicator): 39
+  no observations are weighted in the main results; a weighted check uses the KLoSA cross-sectional weight wgt_c
+[robustness, weighted by wgt_c] LTCI use: -6.1 (SE 1.7, p = 0.000); n = 4226
+people observed both with and without LTCI use: 177 (547 observations)
+[person fixed effects, family_h] LTCI use: +1.1 (SE 3.1, 95% CI -5.0 to +7.2, p = 0.731); identified from 177 switchers
+[person fixed effects, formal_h] LTCI use: +6.9 (SE 3.6, 95% CI -0.1 to +13.9, p = 0.054); identified from 177 switchers
+
+Regression table (coefficient on current LTCI use, hours a week; SEs clustered by person):
+                            model               specification   years  ltci  se  ci_low  ci_high     p    n  people  ltci_x_high_need  se_x   p_x
+                  (1) Family care           OLS, all controls 2014-22  -5.0 2.1    -9.1     -1.0 0.015 4404    2286               NaN   NaN   NaN
+                  (2) Formal care           OLS, all controls 2014-22   8.8 1.7     5.5     12.0 0.000 4404    2286               NaN   NaN   NaN
+         (3) Family care, by need OLS + LTCI x top-third need 2014-22  -2.7 1.1    -4.8     -0.6 0.013 4404    2286              -3.7   3.1 0.242
+(4) Family care, dementia control    OLS + diagnosed dementia 2018-22  -5.7 2.4   -10.5     -1.0 0.018 2524    1648               NaN   NaN   NaN
+        (5) Family care, weighted WLS, cross-sectional weight 2014-22  -6.1 1.7    -9.5     -2.7 0.000 4226    2190               NaN   NaN   NaN
+       (6) Family care, person FE Person + year fixed effects 2014-22   1.1 3.1    -5.0      7.2 0.731 4404    2286               NaN   NaN   NaN
+       (7) Formal care, person FE Person + year fixed effects 2014-22   6.9 3.6    -0.1     13.9 0.054 4404    2286               NaN   NaN   NaN
+
+Transitions between consecutive observed waves (people with 2+ observations):
+  people with at least two observations: 1,153
+  start LTCI (not using -> using): 159 transitions by 156 people
+  stop LTCI (using -> not using): 52 transitions by 52 people
+  people whose status changes more than once: 31
+  change in need score between waves: starters +5.6, stoppers +0.4, people not using in either wave +1.4
+  starters' mean weekly hours, observation before -> first observation using LTCI: family 9.4 -> 12.0; formal 7.0 -> 16.3
+
+[weighted, SEs clustered by enumeration district (774 districts)] family: -6.1 (SE 1.7, 95% CI -9.3 to -2.8, p = 0.000); formal: +9.0 (SE 1.7, 95% CI +5.6 to +12.4); n = 4226, people 2190
+  The public files give the enumeration district but no stratum identifier, so fully design-based inference (strata x PSUs) is not possible here.
+
+Event time around the first observed start of LTCI (152 people observed without LTCI before starting; t = observations relative to the start):
+      n  using_ltci   need   adl  iadl   cog  family_h  formal_h    age  married
+t                                                                               
+-2   64        0.00  11.47  3.47  6.16  1.84      7.99      2.83  80.58     0.48
+-1  152        0.00  11.45  3.21  6.48  1.76      9.63      6.17  82.08     0.45
+ 0  152        1.00  17.17  5.76  8.67  2.74     12.41     15.47  84.72     0.40
+ 1   61        0.61  18.80  6.66  9.03  3.11      9.43     16.67  85.11     0.30
+ 2   14        0.50  19.64  6.71  9.57  3.36     20.77     20.85  87.43     0.21
+comparison, people never observed using LTCI: mean change between consecutive observations: need +1.38, family +1.34 h, formal +1.11 h (n = 1725 pairs)
+
+Balanced sample, two before to the start: 64 people observed at t = [-2, -1, 0]
+     need   adl  iadl   cog  family_h  formal_h
+t                                              
+-2  11.47  3.47  6.16  1.84      7.99      2.83
+-1  14.56  4.56  7.62  2.38     14.83      8.00
+ 0  18.55  6.25  9.16  3.14     13.61     17.27
+  change need from t=-2 to t=-1: +3.09 (SE 1.20, 95% CI +0.74 to +5.45), n = 64
+  change family_h from t=-2 to t=-1: +6.84 (SE 3.55, 95% CI -0.13 to +13.81), n = 64
+  change formal_h from t=-2 to t=-1: +5.17 (SE 3.30, 95% CI -1.30 to +11.65), n = 64
+  change need from t=-1 to t=0: +3.98 (SE 1.04, 95% CI +1.94 to +6.03), n = 64
+  change family_h from t=-1 to t=0: -1.22 (SE 4.10, 95% CI -9.25 to +6.82), n = 64
+  change formal_h from t=-1 to t=0: +9.27 (SE 4.68, 95% CI +0.10 to +18.44), n = 64
+
+Balanced sample, one before to one after: 61 people observed at t = [-1, 0, 1]
+     need   adl  iadl   cog  family_h  formal_h
+t                                              
+-1  12.31  3.31  7.11  1.89     12.53      6.21
+ 0  17.30  5.52  8.97  2.80     10.92     18.67
+ 1  18.80  6.66  9.03  3.11      9.43     16.67
+  change need from t=-1 to t=0: +4.98 (SE 1.25, 95% CI +2.53 to +7.44), n = 61
+  change family_h from t=-1 to t=0: -1.62 (SE 4.24, 95% CI -9.93 to +6.69), n = 61
+  change formal_h from t=-1 to t=0: +12.45 (SE 4.20, 95% CI +4.22 to +20.69), n = 61
+  change need from t=0 to t=1: +1.51 (SE 1.41, 95% CI -1.26 to +4.28), n = 61
+  change family_h from t=0 to t=1: -1.49 (SE 3.57, 95% CI -8.50 to +5.52), n = 61
+  change formal_h from t=0 to t=1: -2.00 (SE 5.25, 95% CI -12.28 to +8.29), n = 61

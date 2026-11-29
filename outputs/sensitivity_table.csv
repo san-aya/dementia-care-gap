@@ -1,0 +1,73 @@
+block,change,output,value
+Korea,baseline,less family care at N=20 (h/wk),8.2
+Korea,baseline,need above which no price effect (h/wk),28.2
+Korea,gamma x0.5,less family care at N=20 (h/wk),8.2
+Korea,gamma x0.5,need above which no price effect (h/wk),48.2
+Korea,gamma x2,less family care at N=20 (h/wk),0.0
+Korea,gamma x2,need above which no price effect (h/wk),18.2
+Korea,"w = 15,000",less family care at N=20 (h/wk),0.0
+Korea,"w = 15,000",need above which no price effect (h/wk),17.4
+Korea,"w = 18,000",less family care at N=20 (h/wk),0.0
+Korea,"w = 18,000",need above which no price effect (h/wk),10.5
+Korea,"p = 17,520 (4-hour rate)",less family care at N=20 (h/wk),5.5
+Korea,"p = 17,520 (4-hour rate)",need above which no price effect (h/wk),25.5
+Korea,"p = 21,000",less family care at N=20 (h/wk),7.4
+Korea,"p = 21,000",need above which no price effect (h/wk),32.0
+Korea,cap x0.5,less family care at N=20 (h/wk),4.1
+Korea,cap x0.5,need above which no price effect (h/wk),24.1
+Korea,cap x2,less family care at N=20 (h/wk),16.4
+Korea,cap x2,need above which no price effect (h/wk),36.4
+Korea,s = 0.95,less family care at N=20 (h/wk),8.2
+Korea,s = 0.95,need above which no price effect (h/wk),28.2
+Singapore,"baseline (y=1,000, h0=20)",change in family care from payout (h/wk),+2.3
+Singapore,gamma x0.5,change in family care from payout (h/wk),+4.4
+Singapore,gamma x2,change in family care from payout (h/wk),+1.2
+Singapore,y = 500,change in family care from payout (h/wk),+5.5
+Singapore,"y = 2,000",change in family care from payout (h/wk),+0.8
+Singapore,starting care 10 h,change in family care from payout (h/wk),+2.2
+Singapore,starting care 30 h,change in family care from payout (h/wk),+2.5
+Singapore,p = 20,change in family care from payout (h/wk),+3.4
+Singapore,p = 28,change in family care from payout (h/wk),+1.2
+Singapore,p = 35 (above the wage),change in family care from payout (h/wk),-2.5
+Singapore,w = 26.0 (excl. employer CPF),change in family care from payout (h/wk),+0.5
+Singapore,w = 30.9 (43.1 paid hours),change in family care from payout (h/wk),+2.5
+Take-up,"baseline (median 3,000, sigma 1)",claims at beta=1 / beta=0.66,84% / 73%
+Take-up,"baseline (median 3,000, sigma 1)","should claim but don't, per 100 (beta=0.66)",11.9
+Take-up,"median 1,500",claims at beta=1 / beta=0.66,96% / 90%
+Take-up,"median 1,500","should claim but don't, per 100 (beta=0.66)",5.4
+Take-up,"median 6,000",claims at beta=1 / beta=0.66,63% / 46%
+Take-up,"median 6,000","should claim but don't, per 100 (beta=0.66)",16.4
+Take-up,sigma 0.5,claims at beta=1 / beta=0.66,98% / 88%
+Take-up,sigma 0.5,"should claim but don't, per 100 (beta=0.66)",9.4
+Take-up,sigma 1.5,claims at beta=1 / beta=0.66,75% / 65%
+Take-up,sigma 1.5,"should claim but don't, per 100 (beta=0.66)",9.5
+Voting,baseline (one year),private expected-value / majority threshold (S$/yr),173.74 / 145.20
+Voting,baseline (one year),"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,q2 = 0.5%,private expected-value / majority threshold (S$/yr),86.87 / 72.60
+Voting,q2 = 0.5%,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,q2 = 5%,private expected-value / majority threshold (S$/yr),868.71 / 725.98
+Voting,q2 = 5%,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,claim length 4 years,private expected-value / majority threshold (S$/yr),154.44 / 129.06
+Voting,claim length 4 years,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,claim length 10 years,private expected-value / majority threshold (S$/yr),386.09 / 322.66
+Voting,claim length 10 years,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,t = 15,private expected-value / majority threshold (S$/yr),235.61 / 196.90
+Voting,t = 15,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,t = 35,private expected-value / majority threshold (S$/yr),128.12 / 107.07
+Voting,t = 35,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,delta = 0.95,private expected-value / majority threshold (S$/yr),103.21 / 86.25
+Voting,delta = 0.95,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,delta = 0.99,private expected-value / majority threshold (S$/yr),289.40 / 241.85
+Voting,delta = 0.99,"present-bias rejection band, % of private expected-value threshold",16.4%
+Voting,beta mean 0.66,private expected-value / majority threshold (S$/yr),173.74 / 115.55
+Voting,beta mean 0.66,"present-bias rejection band, % of private expected-value threshold",33.5%
+Voting,beta sd 0.05,private expected-value / majority threshold (S$/yr),173.74 / 143.11
+Voting,beta sd 0.05,"present-bias rejection band, % of private expected-value threshold",17.6%
+Voting,beta sd 0.20,private expected-value / majority threshold (S$/yr),173.74 / 155.83
+Voting,beta sd 0.20,"present-bias rejection band, % of private expected-value threshold",10.3%
+Voting,n = 5 years of premiums,private expected-value / majority threshold (S$/yr),36.90 / 35.42
+Voting,n = 5 years of premiums,"present-bias rejection band, % of private expected-value threshold",4.0%
+Voting,n = 25 years,private expected-value / majority threshold (S$/yr),9.78 / 9.67
+Voting,n = 25 years,"present-bias rejection band, % of private expected-value threshold",1.1%
+Voting,"n = 25, beta mean 0.66",private expected-value / majority threshold (S$/yr),9.78 / 9.51
+Voting,"n = 25, beta mean 0.66","present-bias rejection band, % of private expected-value threshold",2.8%
