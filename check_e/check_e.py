@@ -43,7 +43,7 @@ for c in ADL + IADL + COG:
 raw["adl"] = raw[[c + "_s" for c in ADL]].sum(axis=1, min_count=len(ADL))
 raw["iadl"] = raw[[c + "_s" for c in IADL]].sum(axis=1, min_count=len(IADL))
 raw["cog"] = raw[[c + "_s" for c in COG]].sum(axis=1, min_count=len(COG))
-raw["need"] = raw[["adl", "iadl", "cog"]].sum(axis=1)
+raw["need"] = raw[["adl", "iadl", "cog"]].sum(axis=1, min_count=3)   # missing if any of the 17 items is unanswered
 flow = [("respondents, waves 5-9", len(raw))]
 s = raw[raw["need"] > 0].copy()          # needs help with at least one of the 17 activities
 flow.append(("need help with at least one of 17 activities (all 17 items answered)", len(s)))
@@ -76,7 +76,9 @@ inc = pd.to_numeric(s["hhinc"], errors="coerce")
 s["log_inc"] = np.log1p(inc.where(inc >= 0))
 s["inc_missing"] = s["log_inc"].isna().astype(int)
 s["log_inc"] = s["log_inc"].fillna(s["log_inc"].median())
-s["dementia_dx"] = s["chronic_m"].isin([1, 3]).astype(float).where(s["wave"] >= 7)
+# chronic_m: 1 = dementia, 3 = mild cognitive impairment, 5 = no (labels of the raw item Cadd_01); waves 7-9 only
+s["dementia_dx"] = (s["chronic_m"] == 1).astype(float).where(s["wave"] >= 7)
+s["mci_dx"] = (s["chronic_m"] == 3).astype(float).where(s["wave"] >= 7)
 s = s.dropna(subset=["age", "adl", "iadl", "cog"]).reset_index(drop=True)
 s["pid"] = s["pid"].astype(int)
 flow.append(("age known (analysis sample)", len(s)))
@@ -108,9 +110,9 @@ P(f"\n[family_h, by need] LTCI in low/middle need: {b:+.1f} (SE {m.bse['ltci']:.
   f"extra in high need: {bi:+.1f} (SE {m.bse['ltci:heavy']:.1f}, p = {m.pvalues['ltci:heavy']:.3f}); "
   f"implied high-need association: {b + bi:+.1f}")
 s7 = s[s["wave"] >= 7]
-m7 = smf.ols(f"family_h ~ ltci + dementia_dx + {ctrl}", data=s7).fit(cov_type="cluster", cov_kwds={"groups": s7["pid"]})
+m7 = smf.ols(f"family_h ~ ltci + dementia_dx + mci_dx + {ctrl}", data=s7).fit(cov_type="cluster", cov_kwds={"groups": s7["pid"]})
 res["dem"] = m7
-P(f"\n[robustness, 2018-2022 with dementia diagnosis control] LTCI use: {m7.params['ltci']:+.1f} h/week "
+P(f"\n[robustness, 2018-2022 with dementia and mild-cognitive-impairment diagnosis controls] LTCI use: {m7.params['ltci']:+.1f} h/week "
   f"(SE {m7.bse['ltci']:.1f}, p = {m7.pvalues['ltci']:.3f}); n = {int(m7.nobs)}")
 mf = smf.ols(f"formal_h ~ ltci * heavy + {ctrl}", data=s).fit(cov_type="cluster", cov_kwds={"groups": s["pid"]})
 res["inter_formal"] = mf
@@ -151,7 +153,7 @@ for y in ["family_h", "formal_h"]:
 spec = [("(1) Family care", "family_h", "OLS, all controls", "2014-22"),
         ("(2) Formal care", "formal_h", "OLS, all controls", "2014-22"),
         ("(3) Family care, by need", "inter", "OLS + LTCI x top-third need", "2014-22"),
-        ("(4) Family care, dementia control", "dem", "OLS + diagnosed dementia", "2018-22"),
+        ("(4) Family care, diagnosis controls", "dem", "OLS + diagnosed dementia and MCI", "2018-22"),
         ("(5) Family care, weighted", "weighted", "WLS, cross-sectional weight", "2014-22"),
         ("(6) Family care, person FE", "fe_family_h", "Person + year fixed effects", "2014-22"),
         ("(7) Formal care, person FE", "fe_formal_h", "Person + year fixed effects", "2014-22")]
