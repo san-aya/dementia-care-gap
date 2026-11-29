@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - name: Install packages
-        run: pip install -r requirements.txt nbconvert ipykernel
+        run: pip install -r requirements.txt nbconvert==7.17.2 ipykernel==7.4.0
       - name: Re-run the notebook and compare with the saved outputs
         run: python tools/check_outputs.py
