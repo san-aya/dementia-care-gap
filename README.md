@@ -15,7 +15,7 @@ The paper builds a calibrated household model of how long-term care insurance ru
 | `outputs/` | Everything the notebook prints (`printed_results.txt`), the sensitivity table and all figures as they appear in the paper | – |
 | `check_e/` | `check_e.py`: the household survey analysis (Check E, Appendix D) and its saved output; `VERIFICATION.md` and `check_e_audit.py`: the verification of variable definitions, missing values and sample selection | Yes: KLoSA files, not included |
 | `source_log/` | `source_log.xlsx`: every observed value in the paper with its primary source and link | – |
-| `tools/` | `check_outputs.py`: re-runs the notebook and confirms it reproduces `outputs/` exactly | No |
+| `tools/` | `check_outputs.py`: re-runs the notebook and confirms that its printed results and the sensitivity table match the saved outputs | No |
 
 The first cell of the notebook maps every table, figure and proposition in the paper to the section that produces it.
 
