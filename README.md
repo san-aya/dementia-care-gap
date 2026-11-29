@@ -13,7 +13,7 @@ The paper builds a calibrated household model of how long-term care insurance ru
 | --- | --- | --- |
 | `notebook/` | `dementia_care_model.ipynb`: the model, calibration, numerical checks of the propositions, sensitivity analysis, Checks A–D and the day-care scenarios, saved with its outputs | No: every parameter is typed into the notebook |
 | `outputs/` | Everything the notebook prints (`printed_results.txt`), the sensitivity table and all figures as they appear in the paper | – |
-| `check_e/` | `check_e.py`: the household survey analysis (Check E, Appendix D) and its saved output | Yes: KLoSA files, not included |
+| `check_e/` | `check_e.py`: the household survey analysis (Check E, Appendix D) and its saved output; `VERIFICATION.md` and `check_e_audit.py`: the verification of variable definitions, missing values and sample selection | Yes: KLoSA files, not included |
 | `source_log/` | `source_log.xlsx`: every observed value in the paper with its primary source and link | – |
 | `tools/` | `check_outputs.py`: re-runs the notebook and confirms it reproduces `outputs/` exactly | No |
 
@@ -23,10 +23,10 @@ The first cell of the notebook maps every table, figure and proposition in the p
 
 **In the browser:** click *Open in Colab* above, then *Runtime → Run all*. It takes two to three minutes.
 
-**On your computer** (Python 3.10 or later):
+**On your computer** (Python 3.13; `requirements.txt` pins the exact package versions used for the paper):
 
 ```bash
-pip install -r requirements.txt nbconvert ipykernel
+pip install -r requirements.txt nbconvert==7.17.2 ipykernel==7.4.0
 python tools/check_outputs.py
 ```
 
@@ -34,7 +34,7 @@ This re-runs the notebook in a temporary folder and checks that its printed resu
 
 ## Reproduce Check E (household survey analysis)
 
-Check E uses the Korean Longitudinal Study of Aging (KLoSA), waves 5–9 (2014–2022). The survey files are distributed by the Korea Employment Information Service after free registration and may not be redistributed, so they are **not** included here. See [`check_e/README.md`](check_e/README.md).
+Check E uses the Korean Longitudinal Study of Aging (KLoSA), waves 5–9 (2014–2022). The survey files are distributed by the Korea Employment Information Service after free registration ([English page](https://survey.keis.or.kr/eng/klosa/databoard/List.jsp); [Korean download page](https://survey.keis.or.kr/klosa/klosadownload/List.jsp)) and may not be redistributed, so they are **not** included here. See [`check_e/README.md`](check_e/README.md).
 
 ## What the checks show, and what they do not
 
