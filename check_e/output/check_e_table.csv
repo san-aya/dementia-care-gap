@@ -2,7 +2,7 @@ model,specification,years,ltci,se,ci_low,ci_high,p,n,people,ltci_x_high_need,se_
 (1) Family care,"OLS, all controls",2014-22,-5.0,2.1,-9.1,-1.0,0.015,4404,2286,,,
 (2) Formal care,"OLS, all controls",2014-22,8.8,1.7,5.5,12.0,0.0,4404,2286,,,
 "(3) Family care, by need",OLS + LTCI x top-third need,2014-22,-2.7,1.1,-4.8,-0.6,0.013,4404,2286,-3.7,3.1,0.242
-"(4) Family care, dementia control",OLS + diagnosed dementia,2018-22,-5.7,2.4,-10.5,-1.0,0.018,2524,1648,,,
+"(4) Family care, diagnosis controls",OLS + diagnosed dementia and MCI,2018-22,-5.7,2.4,-10.4,-1.0,0.018,2524,1648,,,
 "(5) Family care, weighted","WLS, cross-sectional weight",2014-22,-6.1,1.7,-9.5,-2.7,0.0,4226,2190,,,
 "(6) Family care, person FE",Person + year fixed effects,2014-22,1.1,3.1,-5.0,7.2,0.731,4404,2286,,,
 "(7) Formal care, person FE",Person + year fixed effects,2014-22,6.9,3.6,-0.1,13.9,0.054,4404,2286,,,

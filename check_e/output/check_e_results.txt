@@ -19,7 +19,7 @@ high       0     1161      24.6       9.2  21.3
 
 [family_h, by need] LTCI in low/middle need: -2.7 (SE 1.1); extra in high need: -3.7 (SE 3.1, p = 0.242); implied high-need association: -6.3
 
-[robustness, 2018-2022 with dementia diagnosis control] LTCI use: -5.7 h/week (SE 2.4, p = 0.018); n = 2524
+[robustness, 2018-2022 with dementia and mild-cognitive-impairment diagnosis controls] LTCI use: -5.7 h/week (SE 2.4, p = 0.018); n = 2524
 [formal_h, by need] low/middle: +8.5 (SE 1.3); extra in high need: +0.6 (SE 2.7, p = 0.837)
 [robustness, family hours capped at the 99th percentile (166 h/week)] LTCI use: -4.8 (SE 2.0, p = 0.017)
 share of observations with any family help: 62.7%; with any formal help: 13.2%
@@ -27,9 +27,9 @@ respondents reporting the cognitive support grade in this sample: 11
 
 Sample construction:
   respondents, waves 5-9: 34,924
-  need help with at least one of 17 activities (all 17 items answered): 4,411
-  report a helper or that no one helped: 4,411
-  days and hours reported for every family or formal helper: 4,405
+  need help with at least one of 17 activities (all 17 items answered): 4,410
+  report a helper or that no one helped: 4,410
+  days and hours reported for every family or formal helper: 4,404
   age known (analysis sample): 4,404
   household income missing (set to median, with a missing-income indicator): 39
   no observations are weighted in the main results; a weighted check uses the KLoSA cross-sectional weight wgt_c
@@ -39,14 +39,14 @@ people observed both with and without LTCI use: 177 (547 observations)
 [person fixed effects, formal_h] LTCI use: +6.9 (SE 3.6, 95% CI -0.1 to +13.9, p = 0.054); identified from 177 switchers
 
 Regression table (coefficient on current LTCI use, hours a week; SEs clustered by person):
-                            model               specification   years  ltci  se  ci_low  ci_high     p    n  people  ltci_x_high_need  se_x   p_x
-                  (1) Family care           OLS, all controls 2014-22  -5.0 2.1    -9.1     -1.0 0.015 4404    2286               NaN   NaN   NaN
-                  (2) Formal care           OLS, all controls 2014-22   8.8 1.7     5.5     12.0 0.000 4404    2286               NaN   NaN   NaN
-         (3) Family care, by need OLS + LTCI x top-third need 2014-22  -2.7 1.1    -4.8     -0.6 0.013 4404    2286              -3.7   3.1 0.242
-(4) Family care, dementia control    OLS + diagnosed dementia 2018-22  -5.7 2.4   -10.5     -1.0 0.018 2524    1648               NaN   NaN   NaN
-        (5) Family care, weighted WLS, cross-sectional weight 2014-22  -6.1 1.7    -9.5     -2.7 0.000 4226    2190               NaN   NaN   NaN
-       (6) Family care, person FE Person + year fixed effects 2014-22   1.1 3.1    -5.0      7.2 0.731 4404    2286               NaN   NaN   NaN
-       (7) Formal care, person FE Person + year fixed effects 2014-22   6.9 3.6    -0.1     13.9 0.054 4404    2286               NaN   NaN   NaN
+                              model                    specification   years  ltci  se  ci_low  ci_high     p    n  people  ltci_x_high_need  se_x   p_x
+                    (1) Family care                OLS, all controls 2014-22  -5.0 2.1    -9.1     -1.0 0.015 4404    2286               NaN   NaN   NaN
+                    (2) Formal care                OLS, all controls 2014-22   8.8 1.7     5.5     12.0 0.000 4404    2286               NaN   NaN   NaN
+           (3) Family care, by need      OLS + LTCI x top-third need 2014-22  -2.7 1.1    -4.8     -0.6 0.013 4404    2286              -3.7   3.1 0.242
+(4) Family care, diagnosis controls OLS + diagnosed dementia and MCI 2018-22  -5.7 2.4   -10.4     -1.0 0.018 2524    1648               NaN   NaN   NaN
+          (5) Family care, weighted      WLS, cross-sectional weight 2014-22  -6.1 1.7    -9.5     -2.7 0.000 4226    2190               NaN   NaN   NaN
+         (6) Family care, person FE      Person + year fixed effects 2014-22   1.1 3.1    -5.0      7.2 0.731 4404    2286               NaN   NaN   NaN
+         (7) Formal care, person FE      Person + year fixed effects 2014-22   6.9 3.6    -0.1     13.9 0.054 4404    2286               NaN   NaN   NaN
 
 Transitions between consecutive observed waves (people with 2+ observations):
   people with at least two observations: 1,153
