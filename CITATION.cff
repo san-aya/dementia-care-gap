@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Replication code for: Eligibility Thresholds, Present Bias, and the Hidden Cost of Dementia Care: A Model of Korea's 2018 Reform and Singapore's 2025 Decision"
+authors:
+  - family-names: Bansal
+    given-names: Sanaya
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/san-aya/dementia-care-gap"

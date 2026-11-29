@@ -1,0 +1,13 @@
+# KLoSA survey files must never be committed (redistribution is not allowed)
+*.dta
+*.sav
+data/
+
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Files the notebook writes when run from the notebook folder
+notebook/*.png
+notebook/*.pdf
+notebook/*.csv
