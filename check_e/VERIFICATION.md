@@ -61,7 +61,7 @@ All codes were checked against the value labels stored in the `.dta` files, the 
 
 The main comparison is therefore between users and a group that is 90% non-applicants.
 
-**Applicants-only comparison** (Table D1, columns 8–9: users against applicants not using LTCI, 429 observations): family care **+1.3 hours (95% CI −4.7 to +7.4)**, formal care **+10.4 hours (95% CI +3.2 to +17.5)**. This is close to the within-person result (+1.1 and +6.9), and supports reading the cross-sectional −5.0 as reflecting who applies rather than what LTCI does.
+**Applicants-only comparison** (Table D1, columns 8–9: users against applicants not using LTCI, 429 observations): family care **+1.3 hours (95% CI −4.7 to +7.4)**, formal care **+10.4 hours (95% CI +3.2 to +17.5)**. This is close to the within-person result (+1.1 and +6.9). Selection into applying may therefore explain the negative pooled association of −5.0, but neither comparison is causal, and applicants who are not using LTCI may themselves be a selected group (refused a grade, or choosing not to use it).
 
 ## 5. Corrections made to `check_e.py`
 
